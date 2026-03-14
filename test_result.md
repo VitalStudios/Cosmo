@@ -259,13 +259,17 @@ frontend:
 metadata:
   created_by: "main_agent"
   version: "1.0"
-  test_sequence: 1
-  run_ui: false
+  test_sequence: 2
+  run_ui: true
 
 test_plan:
-  current_focus: []
+  current_focus:
+    - "Galaxy Map screen"
+    - "Fronting Radar screen"
+    - "Alter Profile screen"
+    - "Messages screen"
   stuck_tasks: []
-  test_all: false
+  test_all: true
   test_priority: "high_first"
 
 agent_communication:
@@ -273,3 +277,5 @@ agent_communication:
     message: "Cosmic MVP implemented with Galaxy Map, Fronting Radar, Alter Profiles, Messages, Settings. Please test all backend API endpoints."
   - agent: "testing"
     message: "✅ BACKEND TESTING COMPLETE - All API endpoints tested and working correctly! Fixed one minor ObjectId serialization issue in system-mood GET endpoint. All CRUD operations, fronting system, connections, messages, memories, and system mood endpoints are fully functional. Ready for frontend testing or summary."
+  - agent: "main"
+    message: "User requested frontend UI testing. Please test: 1) Galaxy Map - star rendering, add alter, connections 2) Fronting Radar - quick switch fronting 3) Alter Profile - view/edit profile details 4) Messages - send message, alter picker"
